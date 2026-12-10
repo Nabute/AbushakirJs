@@ -1,4 +1,6 @@
 import BahireHasab from '../src/Abushakir/bh';
+import EtDatetime from '../src/Abushakir/datetime';
+import { constants } from '../src/utils/constants';
 
 describe('Bahire Hasab Tests', () => {
   const year = 2011;
@@ -80,5 +82,33 @@ describe('Bahire Hasab Tests', () => {
         "FEASTNAME ERROR: Holiday or Feast is not a movable one. Please provide holidays between 'ነነዌ' and ጾመ 'ድህነት'"
       );
     });
+  });
+});
+
+
+describe('Movable feast month boundaries', () => {
+  it.each([
+    [2010, 'ትንሳኤ', 'መጋቢት'],
+    [2004, 'ሆሣዕና', 'መጋቢት'],
+    [2001, 'ጰራቅሊጦስ', 'ግንቦት'],
+  ])('keeps day 30 in its month for year %i and %s', (year, feast, month) => {
+    const calendar = new BahireHasab(year as number);
+    const expected = { month, date: 30 };
+    expect(calendar.getSingleBealOrTsom(feast as string)).toEqual(expected);
+    expect(calendar.allAtswamat.find((entry) => entry.beal === feast)!.day).toEqual(expected);
+  });
+
+  it('preserves each feast offset across a 532-year cycle', () => {
+    for (let year = 2000; year < 2532; year++) {
+      const calendar = new BahireHasab(year);
+      const nenewe = calendar.nenewe;
+      const start = new EtDatetime(year, constants._months.indexOf(nenewe.month) + 1, nenewe.date, 0, 0, 0, 0);
+      calendar.allAtswamat.forEach((entry) => {
+        const day = entry.day as { month: string; date: number };
+        const date = new EtDatetime(year, constants._months.indexOf(day.month) + 1, day.date, 0, 0, 0, 0);
+        expect((date.moment - start.moment) / 86400000).toBe(constants._yebealTewsak[entry.beal]);
+        expect(calendar.getSingleBealOrTsom(entry.beal)).toEqual(entry.day);
+      });
+    }
   });
 });
