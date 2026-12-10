@@ -120,7 +120,7 @@ export default class BahireHasab {
           month:
             constants._months[
               constants._months.indexOf(mebajaHamer.month) +
-                Math.floor((mebajaHamer.date + constants._yebealTewsak[key]) / 30)
+                Math.floor((mebajaHamer.date + constants._yebealTewsak[key] - 1) / 30)
             ],
           date:
             (mebajaHamer.date + constants._yebealTewsak[key]) % 30 === 0
@@ -161,7 +161,7 @@ export default class BahireHasab {
       return {
         month:
           constants._months[
-            constants._months.indexOf(mebajaHamer.month) + Math.floor((mebajaHamer.date + target) / 30)
+            constants._months.indexOf(mebajaHamer.month) + Math.floor((mebajaHamer.date + target - 1) / 30)
           ],
         date: (mebajaHamer.date + target) % 30 === 0 ? 30 : (mebajaHamer.date + target) % 30,
       };
