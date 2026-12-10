@@ -47,10 +47,10 @@ class EtDatetime implements Datetime {
         this.toNumber(args[0]),
         this.toNumber(args[1]),
         this.toNumber(args[2]),
-        this.toNumber(args[3]),
-        this.toNumber(args[4]),
-        this.toNumber(args[5]),
-        this.toNumber(args[6]),
+        this.toNumber(args[3] === undefined ? 0 : args[3]),
+        this.toNumber(args[4] === undefined ? 0 : args[4]),
+        this.toNumber(args[5] === undefined ? 0 : args[5]),
+        this.toNumber(args[6] === undefined ? 0 : args[6]),
       );
       if (this.fixed === null) throw new Error('ARGUMENT ERROR: Unacceptable argument.');
     }

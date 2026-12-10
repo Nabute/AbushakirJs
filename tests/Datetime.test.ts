@@ -646,3 +646,27 @@ describe('EtDatetime ECMAScript API compliance', () => {
   });
 
 });
+
+describe('Optional constructor time components', () => {
+  [
+    [2016, 1, 1],
+    [2016, 1, 1, 12],
+    [2016, 1, 1, 12, 34],
+    [2016, 1, 1, 12, 34, 56],
+  ].forEach((components) => {
+    it(`defaults omitted time components for ${components.length} constructor arguments`, () => {
+      const expected = components.concat(new Array(7 - components.length).fill(0));
+      const date = new EtDatetime(...components);
+      const explicit = new EtDatetime(...expected);
+      expect(Number.isFinite(date.moment)).toBe(true);
+      expect(date.moment).toBe(explicit.moment);
+      expect(date.toDate().toISOString()).toBe(explicit.toDate().toISOString());
+      expect(new EtDatetime(date.moment).date).toEqual(date.date);
+    });
+  });
+
+  it('defaults explicitly undefined time components without changing supplied values', () => {
+    const date = new EtDatetime(2016, 1, 1, undefined, 34, undefined, undefined);
+    expect(date.moment).toBe(new EtDatetime(2016, 1, 1, 0, 34, 0, 0).moment);
+  });
+});
