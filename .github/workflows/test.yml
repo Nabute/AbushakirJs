@@ -47,6 +47,9 @@ jobs:
       - name: Run tests with coverage
         run: npm run test -- --coverage
 
+      - name: Check production package installation
+        run: npm run test:package
+
       - name: Upload coverage report
         if: matrix.node-version == '18.x' && matrix.os == 'ubuntu-latest'
         uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882
